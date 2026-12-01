@@ -96,18 +96,23 @@ function EapTable(props: Props) {
                 strings.eapTableDate,
                 (item) => item.approved_at,
             ),
-            // EAP name links to the generated EAP Summary PDF.
-            // TODO: open in a new window once the export route supports it.
+            // TODO: link to the EAP page once it exists in GO.
             createLinkColumn<EapListItem, Key>(
                 'name',
                 strings.eapTableName,
                 (item) => [item.country_details?.name, item.disaster_type_details?.name]
                     .filter(isDefined)
                     .join(' – '),
-                (item) => ({
-                    to: 'eapSummaryExport',
-                    urlParams: { eapId: item.id },
-                }),
+                (item) => {
+                    if (item.eap_type !== EAP_TYPE_FULL) {
+                        return { to: undefined };
+                    }
+                    return {
+                        to: 'eapSummaryExport',
+                        urlParams: { eapId: item.id },
+                        withNewTab: true,
+                    };
+                },
             ),
             createStringColumn<EapListItem, Key>(
                 'status',
