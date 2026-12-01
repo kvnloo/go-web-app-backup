@@ -24,6 +24,8 @@ export interface ArcObservation {
     impact: number | undefined;
     eventRp: number | undefined;
     cellTrigger: boolean;
+    // When this observation was ingested, for the legend "last updated" footnote
+    ingestedAt: string;
 }
 
 export interface ArcDistrictEvent {
@@ -51,6 +53,7 @@ export function toObservations(rows: ObservationRow[] | undefined): ArcObservati
         impact: parseNumber(row.impact),
         eventRp: row.eventRp ?? undefined,
         cellTrigger: row.cellTrigger,
+        ingestedAt: row.ingestedAt,
     })) ?? [];
 }
 
@@ -102,6 +105,18 @@ export function getNationalReturnPeriod(observations: ArcObservation[], date: st
         return undefined;
     }
     return Math.max(...returnPeriods);
+}
+
+// The most recent ingest time on the date, for the legend "last updated" footnote
+export function getLatestIngestedAt(observations: ArcObservation[], date: string | undefined) {
+    const times = observations
+        .filter((observation) => observation.observationDate === date)
+        .map((observation) => observation.ingestedAt);
+    if (times.length === 0) {
+        return undefined;
+    }
+    // ISO timestamps compare lexicographically
+    return times.reduce((latest, time) => (time > latest ? time : latest));
 }
 
 // The active date per district, plus every date so map classes stay stable

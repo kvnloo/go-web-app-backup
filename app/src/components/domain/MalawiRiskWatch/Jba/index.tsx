@@ -134,12 +134,15 @@ function Jba(props: Props) {
         () => getDistrictEvents(districts, adminAreaByCode, leadTimeDays, JBA_IMPACT_THRESHOLD),
         [districts, adminAreaByCode, leadTimeDays],
     );
+    // The run completion is when this forecast was last ingested; fall back to its date
+    const sourceLoadedAt = activeRun?.completedAt ?? activeRun?.runDate;
     const forecastMetric = useMemo<SourceMetric>(
         () => ({
             label: strings.jbaForecastMetricLabel,
+            loadedAt: sourceLoadedAt,
             ...getImpactValues(districts, leadTimeDays),
         }),
-        [districts, leadTimeDays, strings.jbaForecastMetricLabel],
+        [districts, leadTimeDays, sourceLoadedAt, strings.jbaForecastMetricLabel],
     );
     // One raster per forecast day; the entry stays so the panel section does not flicker
     const rasters = useMemo<SourceRaster[]>(
@@ -154,9 +157,10 @@ function Jba(props: Props) {
                 key: 'jba-forecast',
                 label: strings.jbaRasterLabel,
                 url: file?.tiff.url,
+                loadedAt: sourceLoadedAt,
             }];
         },
-        [filesResult.data, leadTimeDays, strings.jbaRasterLabel],
+        [filesResult.data, leadTimeDays, sourceLoadedAt, strings.jbaRasterLabel],
     );
     const activeEvent = events.find((event) => event.id === activeEventId);
 
