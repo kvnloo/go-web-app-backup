@@ -1,5 +1,8 @@
 import { useMemo } from 'react';
-import { isNotDefined } from '@togglecorp/fujs';
+import {
+    isDefined,
+    isNotDefined,
+} from '@togglecorp/fujs';
 
 import Link from '#components/Link';
 import useAuth from '#hooks/domain/useAuth';
@@ -13,7 +16,7 @@ import {
 import { getNewFieldReportRouteState } from '#views/FieldReportForm/common';
 
 import { MALAWI_ISO3 } from '../constants';
-import {
+import useGoFieldReport, {
     type ExternalSource,
     getExternalSourceId,
 } from '../useGoFieldReport';
@@ -55,6 +58,13 @@ function CreateReportLink(props: Props) {
     const { isGuestUser } = usePermissions();
     const malawi = useCountry({ iso3: MALAWI_ISO3 });
 
+    // Only one report per area per day: once one exists, hide the create link so
+    // a duplicate cannot be made (the activation checklist shows "View report")
+    const {
+        fieldReport,
+        pending: reportPending,
+    } = useGoFieldReport(source, getExternalSourceId(pcode, recordDate), recordDate);
+
     const routeState = useMemo(
         () => {
             if (isNotDefined(malawi) || isNotDefined(adminArea) || isNotDefined(impact)) {
@@ -95,7 +105,14 @@ function CreateReportLink(props: Props) {
         ],
     );
 
-    if (!isAuthenticated || isGuestUser || isNotDefined(routeState)) {
+    if (
+        !isAuthenticated
+        || isGuestUser
+        || isNotDefined(routeState)
+        // Wait for the lookup so the button never flashes before a duplicate check
+        || reportPending
+        || isDefined(fieldReport)
+    ) {
         return null;
     }
 
