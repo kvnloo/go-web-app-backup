@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
     Container,
     Description,
+    InlineView,
     ListView,
     Tab,
     TabList,
@@ -45,8 +46,19 @@ export function Component() {
     return (
         <TabPage>
             <ListView layout="block">
-                <ListView layout="block">
-                    <Description withContentMaxWidth>
+                <InlineView
+                    contentAlignment="start"
+                    after={(
+                        <DrefDocumentLink
+                            name="fullAnticipatoryGuidance"
+                            url={DREF_ANTICIPATORY_GUIDANCE_URL}
+                            label={strings.fullAnticipatoryGuidanceLink}
+                            styleVariant="action"
+                            colorVariant="text"
+                        />
+                    )}
+                >
+                    <Description>
                         <ListView
                             layout="block"
                             spacing="sm"
@@ -55,19 +67,7 @@ export function Component() {
                             <p>{strings.anticipatoryIntroTwo}</p>
                         </ListView>
                     </Description>
-                    <ListView
-                        withStartAlignment
-                        withWrap
-                    >
-                        <DrefDocumentLink
-                            name="fullAnticipatoryGuidance"
-                            url={DREF_ANTICIPATORY_GUIDANCE_URL}
-                            label={strings.fullAnticipatoryGuidanceLink}
-                            styleVariant="action"
-                            colorVariant="text"
-                        />
-                    </ListView>
-                </ListView>
+                </InlineView>
                 <ListView
                     layout="grid"
                     minGridColumnSize="16rem"
