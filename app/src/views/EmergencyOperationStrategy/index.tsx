@@ -27,6 +27,7 @@ import {
 import ClampedContent from '#components/ClampedContent';
 import DrefSummaryDisclaimer from '#components/domain/DrefSummaryDisclaimer';
 import DrefSummarySourceLabel from '#components/domain/DrefSummarySourceLabel';
+import DrefSummaryText from '#components/domain/DrefSummaryText';
 import SectorIcon from '#components/domain/SectorIcon';
 import TabPage from '#components/TabPage';
 import { type components } from '#generated/types';
@@ -333,9 +334,10 @@ export function Component() {
                                     />
                                 )}
                             >
-                                <DescriptionText>
-                                    {drefSummary?.operational_strategy}
-                                </DescriptionText>
+                                <DrefSummaryText
+                                    value={drefSummary?.operational_strategy}
+                                    baseHeadingLevel={6}
+                                />
                             </Container>
                         )}
                         {isTruthyString(drefSummary?.people_centered_approach) && (
@@ -353,9 +355,10 @@ export function Component() {
                                     />
                                 )}
                             >
-                                <DescriptionText>
-                                    {drefSummary?.people_centered_approach}
-                                </DescriptionText>
+                                <DrefSummaryText
+                                    value={drefSummary?.people_centered_approach}
+                                    baseHeadingLevel={6}
+                                />
                             </Container>
                         )}
                     </ListView>

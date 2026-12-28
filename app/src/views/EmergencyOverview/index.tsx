@@ -35,6 +35,7 @@ import {
 import ClampedContent from '#components/ClampedContent';
 import DrefSummaryDisclaimer from '#components/domain/DrefSummaryDisclaimer';
 import DrefSummarySourceLabel from '#components/domain/DrefSummarySourceLabel';
+import DrefSummaryText from '#components/domain/DrefSummaryText';
 import EmergencyLessonsLearnedFromPreviousOperations from '#components/domain/EmergencyLessonsLearnedFromPreviousOperations';
 import EmergencyOperationType from '#components/domain/EmergencyOperationType';
 import SeverityIndicator from '#components/domain/SeverityIndicator';
@@ -1219,9 +1220,10 @@ export function Component() {
                                 withBackground
                                 withPadding
                             >
-                                <DescriptionText>
-                                    {drefSummary?.challenges_identified}
-                                </DescriptionText>
+                                <DrefSummaryText
+                                    value={drefSummary?.challenges_identified}
+                                    baseHeadingLevel={6}
+                                />
                             </Container>
                         )}
                         {isTruthyString(drefSummary?.lessons_learned) && (
@@ -1233,9 +1235,10 @@ export function Component() {
                                 withBackground
                                 withPadding
                             >
-                                <DescriptionText>
-                                    {drefSummary?.lessons_learned}
-                                </DescriptionText>
+                                <DrefSummaryText
+                                    value={drefSummary?.lessons_learned}
+                                    baseHeadingLevel={6}
+                                />
                             </Container>
                         )}
                     </ListView>
@@ -1259,13 +1262,18 @@ export function Component() {
                                 size="lg"
                                 resetKey={displayedSituationalOverview}
                             >
-                                {isDrefStage && (
+                                {isDrefStage && (showSituationalOverviewSummary ? (
+                                    <DrefSummaryText
+                                        value={situationalOverviewSummary}
+                                        baseHeadingLevel={4}
+                                    />
+                                ) : (
                                     // Description collapses the summaries'
                                     // blank-line paragraph breaks
                                     <DescriptionText>
-                                        {displayedSituationalOverview}
+                                        {situationalOverviewText}
                                     </DescriptionText>
-                                )}
+                                ))}
                                 {!isDrefStage && (
                                     <HtmlOutput
                                         value={emergencyResponse.summary}
