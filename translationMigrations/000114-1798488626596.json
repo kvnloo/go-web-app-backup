@@ -1,0 +1,20 @@
+{
+    "parent": "000113-1797427464102.json",
+    "actions": [
+        {
+            "action": "remove",
+            "key": "catalogueIMDEEP",
+            "namespace": "surgeCatalogueInformationManagement"
+        },
+        {
+            "action": "remove",
+            "key": "catalogueIMDeepDescription",
+            "namespace": "surgeCatalogueInformationManagement"
+        },
+        {
+            "action": "remove",
+            "key": "catalogueIMDEEPLink",
+            "namespace": "surgeCatalogueInformationManagement"
+        }
+    ]
+}
